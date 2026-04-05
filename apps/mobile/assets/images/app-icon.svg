@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF6B35"/>
+      <stop offset="50%" style="stop-color:#E84545"/>
+      <stop offset="100%" style="stop-color:#A445B2"/>
+    </linearGradient>
+
+    <filter id="innerShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feOffset dx="0" dy="4"/>
+      <feGaussianBlur stdDeviation="6" result="offset-blur"/>
+      <feComposite operator="out" in="SourceGraphic" in2="offset-blur" result="inverse"/>
+      <feFlood flood-color="black" flood-opacity="0.15" result="color"/>
+      <feComposite operator="in" in="color" in2="inverse" result="shadow"/>
+      <feComposite operator="over" in="shadow" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Subtle inner ring -->
+  <circle cx="512" cy="512" r="390" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="2"/>
+
+  <!-- QS lettermark — bold, geometric, minimal -->
+  <g filter="url(#innerShadow)">
+    <!-- Q — circle -->
+    <circle cx="380" cy="470" r="170" fill="none" stroke="white" stroke-width="48" stroke-linecap="round"/>
+    <!-- Q — diagonal tail -->
+    <line x1="480" y1="570" x2="580" y2="690" stroke="white" stroke-width="48" stroke-linecap="round"/>
+
+    <!-- S — clean curved path -->
+    <path d="M620 370
+             C700 370, 740 400, 740 440
+             C740 485, 700 505, 660 515
+             C620 525, 590 545, 590 580
+             C590 620, 630 650, 700 650"
+          fill="none" stroke="white" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

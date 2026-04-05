@@ -1,0 +1,8 @@
+{
+  "android": {
+    "package": "com.anonymous.qualisthenics"
+  },
+  "ios": {
+    "bundleIdentifier": "com.anonymous.qualisthenics"
+  }
+}
